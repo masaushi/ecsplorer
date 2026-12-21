@@ -62,7 +62,7 @@ func TaskDetailHandler(ctx context.Context, _ ...any) (app.Page, error) {
 					defer signal.Reset(os.Interrupt)
 
 					//nolint:gosec
-					cmd := exec.Command(
+					cmd := exec.CommandContext(ctx,
 						"session-manager-plugin",
 						string(sess),
 						app.Region(),
