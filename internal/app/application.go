@@ -107,7 +107,7 @@ func modal(text string, buttons []string, f func(buttonLabel string)) {
 
 func pageName(page Page) string {
 	t := reflect.TypeOf(page)
-	if t.Kind() == reflect.Ptr {
+	if t.Kind() == reflect.Pointer {
 		return t.Elem().Name()
 	}
 	return t.Name()
